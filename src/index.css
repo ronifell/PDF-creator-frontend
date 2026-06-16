@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply font-sans text-fg antialiased;
+    background:
+      radial-gradient(1200px 600px at 0% -10%, #E6EEF6 0%, transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, #FFF6DA 0%, transparent 50%),
+      #F8FAFC;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold
+           transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring
+           focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-primary-fg hover:bg-primary-600 active:bg-primary-700 shadow-soft;
+  }
+  .btn-secondary {
+    @apply btn bg-white text-primary border border-border hover:bg-secondary;
+  }
+  .btn-accent {
+    @apply btn bg-accent text-accent-fg hover:brightness-95 shadow-soft;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-fg hover:bg-secondary;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-border bg-white px-3 py-2 text-sm
+           shadow-soft placeholder:text-muted-fg
+           focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/30;
+  }
+
+  .label {
+    @apply text-xs font-semibold uppercase tracking-wider text-muted-fg;
+  }
+
+  .card {
+    @apply rounded-xl border border-border bg-card shadow-card;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5
+           text-xs font-semibold;
+  }
+
+  /* Custom JSON textarea: monospace + tighter line height */
+  .json-area {
+    @apply input font-mono leading-relaxed text-[12.5px];
+    min-height: 100%;
+    tab-size: 2;
+  }
+}
+
+/* Scrollbar polish (WebKit) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd2dc;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #aab3bf;
+  background-clip: padding-box;
+}
